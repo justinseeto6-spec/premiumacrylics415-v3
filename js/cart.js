@@ -16,12 +16,30 @@ const Cart = {
   },
 
   write(items) {
+    items = this.normalize(items);
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(items));
     } catch (e) {
       console.warn('Cart write failed', e);
     }
     this._emit();
+  },
+
+  // Pack pricing, filled in by Products.all() from "packId" in data/products.json:
+  // single id -> { packId, size }. Every `size` singles in the cart become one pack.
+  packRules: {},
+  normalize(items) {
+    for (const [oneId, r] of Object.entries(this.packRules)) {
+      const one = items.find(i => i.id === oneId);
+      if (!one || one.qty < r.size) continue;
+      const packs = Math.floor(one.qty / r.size);
+      one.qty -= packs * r.size;
+      const pack = items.find(i => i.id === r.packId);
+      if (pack) pack.qty += packs;
+      else items.splice(items.indexOf(one), 0, { id: r.packId, qty: packs });
+      if (!one.qty) items.splice(items.indexOf(one), 1);
+    }
+    return items;
   },
 
   // Stock limits, filled in by Products.all() from data/products.json and data/stock-groups.json.

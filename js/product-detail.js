@@ -20,6 +20,11 @@
     root.innerHTML = `<div class="empty-state">Product not found. <a href="/shop.html" style="color:var(--accent);">Back to shop</a></div>`;
     return;
   }
+  // A pack that was folded into its single case's page ("mergedInto") sends visitors there.
+  if (product.mergedInto) {
+    window.location.replace(`/products/${encodeURIComponent(product.mergedInto)}/`);
+    return;
+  }
 
   document.title = `${product.name} | Premium Acrylics 415`;
   const titleEl = document.getElementById('pageTitle');
@@ -53,6 +58,18 @@
     ? 'Special Order Only &mdash; contact us to order'
     : (soldOut ? soldOutLabel : (preorder ? `Pre-order &mdash; ships in ${product.preorder.ships}` : (Products.isLowStock(product) ? 'Low stock' : (product.limitedStock ? 'Limited stock &mdash; order soon, next shipment late November' : 'In stock, ready to ship'))));
 
+  // "packId": this page also sells the pack (e.g. 5 cases, shipping included) through a quantity picker.
+  const packProduct = product.packId && products.find(p => p.id === product.packId);
+  const pack = packProduct && !soldOut && !Products.isSoldOut(packProduct) ? packProduct : null;
+  if (pack && !window.Shipping) {
+    await new Promise(done => {
+      const s = document.createElement('script');
+      s.src = '/js/shipping.js';
+      s.onload = s.onerror = done;
+      document.head.appendChild(s);
+    });
+  }
+
   root.innerHTML = `
     <div class="pdp">
       <div class="pdp-gallery">
@@ -79,7 +96,7 @@
         <h1>${product.name}</h1>
         <div class="stock-pill"><span class="dot"></span> <span id="stockText">${stockLabel}</span></div>
         <div class="pdp-price-row">
-          <span class="pdp-price">${product.inquiry ? 'Price on request' : Products.formatPrice(product.price)}</span>
+          <span class="pdp-price">${product.inquiry ? 'Price on request' : (pack ? 'From ' : '') + Products.formatPrice(product.price)}</span>
           ${onSale ? `<span class="price-compare">${Products.formatPrice(product.compareAtPrice)}</span>` : ''}
         </div>
         ${preorder ? `
@@ -88,7 +105,7 @@
             ${product.preorder.cancelBy ? `<p style="margin:6px 0 2px;color:#ff3b30;font-weight:700;">Cancellations accepted up until ${product.preorder.cancelBy}. After ${product.preorder.cancelBy}, refunds will NOT be provided.</p>` : ''}
           </div>
         ` : ''}
-        ${Products.dealLabels(product).length || Products.flashLabel(product) ? `
+        ${!pack && (Products.dealLabels(product).length || Products.flashLabel(product)) ? `
           <div class="pdp-deal" style="margin:6px 0 0;">
             ${Products.flashLabel(product) ? `<p style="margin:2px 0;color:var(--accent);font-weight:700;">${Products.flashLabel(product)}</p>` : ''}
             ${Products.dealLabels(product).map(l => `<p style="margin:2px 0;color:var(--accent);font-weight:600;">Bulk pricing: ${l}</p>`).join('')}
@@ -105,12 +122,13 @@
             </div>
           `;
         })() : ''}
+        ${pack ? '<div id="packBox"></div>' : ''}
         <p class="pdp-desc">${product.description}</p>
         <ul class="spec-list">
           ${(product.specs || []).concat(typeof product.weightOz === 'number' && !product.pickupOnly ? [`Est. shipping weight: ${Products.formatWeight(product.weightOz)}`] : []).concat(product.pickupOnly ? ['Local pick-up only &mdash; this item can\'t be shipped'] : [])
-          .concat(typeof product.pickupPrice === 'number' ? [`Local pick-up price: ${Products.formatPrice(product.pickupPrice)} each (no shipping charge)`] : []).concat(product.noDiscount ? ['Product excluded from order discounts'] : []).map(s => `<li>${s}</li>`).join('')}
+          .concat(typeof product.pickupPrice === 'number' ? [`Local pick-up price: ${Products.formatPrice(product.pickupPrice)} each${product.pickupBulk ? `, or ${Products.formatPrice(product.pickupBulk.price)} each for ${product.pickupBulk.minQty} or more` : ''} (no shipping charge)`] : []).concat(product.noDiscount ? ['Product excluded from order discounts'] : []).map(s => `<li>${s}</li>`).join('')}
         </ul>
-        ${isSpecialOrder ? '' : `
+        ${pack || isSpecialOrder ? '' : `
         <div class="qty-row">
           <span>Quantity</span>
           <div class="qty-control">
@@ -163,6 +181,49 @@
     });
   });
 
+  // ---- Pack picker: 1 case (any quantity), one pack, or two packs ----
+  let choice = 'pack1';
+  const size = pack ? pack.groupUnits : 0;
+  const money = n => Products.formatPrice(Math.round(n * 100) / 100);
+  // Price of `n` cases the way the cart will hold them (full packs + leftover singles).
+  const priceOf = (n, delivery) => {
+    const items = [{ id: pack.id, qty: Math.floor(n / size) }, { id: product.id, qty: n % size }].filter(i => i.qty);
+    const t = Products.cartTotals(products, items, delivery);
+    if (delivery === 'pickup') return { items: t.subtotal };
+    const q = window.Shipping ? Shipping.quote(t.lines) : { ok: false };
+    return { items: t.subtotal, ok: q.ok, ship: q.fee, total: t.subtotal + (q.fee || 0) };
+  };
+  if (pack) {
+    const option = (key, title, sub, price, badge) => `
+      <label class="pack-opt" data-key="${key}">
+        ${badge ? `<span class="pack-badge">${badge}</span>` : ''}
+        <input type="radio" name="packChoice" value="${key}"${key === choice ? ' checked' : ''}>
+        <span class="pack-text"><strong>${title}</strong><small id="sub-${key}">${sub}</small></span>
+        <span class="pack-price" id="price-${key}">${price}</span>
+      </label>`;
+    document.getElementById('packBox').innerHTML = `
+      <p class="pack-head">Choose your quantity</p>
+      ${option('one', '1 Case or more', '', '')}
+      <div class="qty-row" id="oneQtyRow">
+        <span>Quantity</span>
+        <div class="qty-control">
+          <button type="button" id="qtyDec">&minus;</button>
+          <input id="qtyInput" type="text" value="1" inputmode="numeric">
+          <button type="button" id="qtyInc">+</button>
+        </div>
+      </div>
+      <div class="pack-nudge" id="packNudge" hidden></div>
+      ${option('pack1', `${size} Cases`, `Shipping included &bull; ${money(pack.price / size)} each`, money(pack.price), 'BEST VALUE')}
+      ${option('pack2', `${size * 2} Cases`, `Shipping included &bull; ${money(pack.price / size)} each`, money(pack.price * 2))}
+      <div id="packActions"></div>
+      <div class="pack-pickup">
+        <p class="pack-head">Local pick-up (South San Francisco)</p>
+        ${[1, size, size * 2].map(n => `<p><span>${n} case${n > 1 ? 's' : ''}</span><strong>${money(priceOf(n, 'pickup').items)}</strong></p>`).join('')}
+      </div>`;
+    // The buy buttons sit right under the picker, above the description.
+    document.getElementById('packActions').appendChild(root.querySelector('.pdp-actions'));
+  }
+
   const qtyInput = document.getElementById('qtyInput');
   const addBtn = document.getElementById('addToCartBtn');
   const checkoutBtn = document.getElementById('pdpCheckoutBtn');
@@ -185,7 +246,64 @@
       : out ? 'Sold out &mdash; every available unit is in your cart'
       : stockLabel;
     qtyInput.value = out ? 1 : wantedQty();
+    if (pack) refreshPack();
   }
+
+  // Redraws the picker: selected option, price of the typed quantity, and the "get a pack" nudge.
+  function refreshPack() {
+    const left = Cart.remaining(product.id);
+    if ((choice === 'pack1' && left < size) || (choice === 'pack2' && left < size * 2)) choice = 'one';
+    document.querySelectorAll('.pack-opt').forEach(el => {
+      const key = el.dataset.key;
+      const unavailable = (key === 'pack1' && left < size) || (key === 'pack2' && left < size * 2);
+      el.classList.toggle('selected', key === choice);
+      el.classList.toggle('unavailable', unavailable);
+      el.querySelector('input').disabled = unavailable;
+      el.querySelector('input').checked = key === choice;
+    });
+    document.getElementById('oneQtyRow').hidden = choice !== 'one';
+    const n = wantedQty();
+    const now = priceOf(n, 'ship');
+    document.getElementById('price-one').textContent = money(choice === 'one' ? now.items : product.price);
+    document.getElementById('sub-one').innerHTML = choice !== 'one' ? 'Shipping added at checkout'
+      : !now.ok ? 'Too heavy to price shipping online. Text 650-248-2473, or pick up locally.'
+      : now.ship ? `+ ${money(now.ship)} shipping = <b>${money(now.total)}</b> delivered`
+      : 'Shipping included';
+    const nudge = document.getElementById('packNudge');
+    nudge.hidden = true;
+    const next = Math.ceil(n / size) * size;
+    if (choice !== 'one' || n === next || next > left || !now.ok) return;
+    const bigger = priceOf(next, 'ship');
+    if (!bigger.ok) return;
+    const extra = Math.round((bigger.total - now.total) * 100) / 100;
+    if (extra > 0 && n % size < size - 2) return;
+    nudge.hidden = false;
+    nudge.innerHTML = `<span>${extra <= 0 ? `${next} cases is cheaper: <b>${money(bigger.total)}</b>, shipping included.` : `Get ${next} cases for just <b>${money(extra)}</b> more, shipping included.`}</span>
+      <button type="button" class="btn btn-secondary" data-next="${next}">Switch to ${next}</button>`;
+  }
+
+  if (pack) {
+    document.getElementById('packBox').addEventListener('click', (e) => {
+      const to = e.target.closest('[data-next]');
+      if (to) {
+        const next = Number(to.dataset.next);
+        if (next === size) choice = 'pack1';
+        else if (next === size * 2) choice = 'pack2';
+        else qtyInput.value = next;
+      }
+      if (to || e.target.closest('#qtyInc, #qtyDec')) refreshStock();
+    });
+    document.getElementById('packBox').addEventListener('change', (e) => {
+      if (e.target.name === 'packChoice') choice = e.target.value;
+      refreshStock();
+    });
+  }
+
+  // Puts the current selection in the cart; returns how many CASES were added.
+  const addSelection = () => {
+    if (!pack || choice === 'one') return Cart.add(product.id, wantedQty());
+    return Cart.add(pack.id, choice === 'pack2' ? 2 : 1) * size;
+  };
 
   document.getElementById('qtyInc')?.addEventListener('click', () => {
     qtyInput.value = Math.min(Math.max(1, parseInt(qtyInput.value || '1', 10) + 1), Math.max(1, Cart.remaining(product.id)));
@@ -198,7 +316,7 @@
   addBtn?.addEventListener('click', () => {
     const conflict = Cart.mixConflict(product.id);
     if (conflict) { showToast(conflict); return; }
-    const added = Cart.add(product.id, wantedQty());
+    const added = addSelection();
     if (added) showToast(`Added ${added} × ${product.name} to cart`);
     refreshStock();
   });
@@ -206,7 +324,7 @@
   checkoutBtn?.addEventListener('click', () => {
     const conflict = Cart.mixConflict(product.id);
     if (conflict) { showToast(conflict); return; }
-    Cart.add(product.id, wantedQty());
+    addSelection();
     goToCheckout();
   });
 

@@ -99,7 +99,7 @@
     "shortDescription": "Crystal-clear acrylic case built for the Pokémon 30th Anniversary Ultra Premium Collection box.",
     "description": "Protect and showcase your 30th Anniversary Ultra Premium Collection with a precision-cut, crystal-clear acrylic display case. Built to fit the UPC box exactly, with a strong magnetic lid for easy access that keeps your collection looking pristine.",
     "specs": [
-      "Shipping included (US addresses). Local pick-up is $25",
+      "Shipping included (US addresses). Local pick-up is $30, or $27 each for 2 or more",
       "Status: Pre-order — estimated ship date late January",
       "Fits: Pokémon 30th Anniversary UPC",
       "Precision measured for each specific product",
@@ -112,7 +112,11 @@
     ],
     "inStock": true,
     "featured": true,
-    "pickupPrice": 25,
+    "pickupPrice": 30,
+    "pickupBulk": {
+      "minQty": 2,
+      "price": 27
+    },
     "images": [
       "/images/30th-anniversary-upc-preorder.jpg",
       "/images/30th-anniversary-upc-studio-v2.jpg"
@@ -224,10 +228,18 @@
     ],
     "inStock": true,
     "featured": false,
-    "stockGroup": "30th-etb-case"
+    "stockGroup": "30th-etb-case",
+    "packId": "pokemon-center-30th-etb-5pack"
   },
   {
     "id": "pokemon-center-30th-etb-5pack",
+    "hidden": true,
+    "mergedInto": "pokemon-center-30th-etb",
+    "pickupPrice": 67,
+    "pickupBulk": {
+      "minQty": 2,
+      "price": 63.75
+    },
     "weightOz": 280,
     "stockGroup": "30th-etb-case",
     "groupUnits": 5,
@@ -242,7 +254,7 @@
     "description": "Five precision-fit, crystal-clear acrylic display cases for the Pokémon Center exclusive 30th Anniversary Elite Trainer Box, delivered to your door with shipping already included in the price. One flat price, nothing added at checkout.",
     "specs": [
       "Includes: 5 acrylic display cases for the Pokémon Center 30th Anniv. ETB (exclusive)",
-      "Shipping included (US addresses). This offer ships only; for pick-up or your own shipping label, choose the regular Pokémon Center 30th Anniversary ETB Case",
+      "Shipping included (US addresses). Local pick-up is $67 for 5 cases, or $127.50 for 10",
       "Precision measured for each specific product",
       "Material: Cast acrylic, crystal-clear finish",
       "UV protection: 98% UV rejection rate",
@@ -304,6 +316,36 @@
     ],
     "inStock": true,
     "featured": true
+  },
+  {
+    "id": "25th-upc-2pack-box",
+    "weightOz": 160,
+    "stock": 10,
+    "noDiscount": true,
+    "shippingIncluded": true,
+    "pickupPrice": 45,
+    "new": true,
+    "name": "25th Anniversary UPC 2-Pack Box Display Case (Shipping Included)",
+    "category": "pokemon",
+    "price": 55,
+    "compareAtPrice": null,
+    "image": "/images/25th-upc-2pack-box-studio.jpg",
+    "shortDescription": "Crystal-clear case for the sealed Ultra Premium 25 (2 pack) shipper box. Shipping included.",
+    "description": "A precision-fit, crystal-clear acrylic display case for the sealed Ultra Premium 25 (2 pack) brown shipper box, the 25th Anniversary Celebrations Ultra Premium Collection two-pack. It keeps the sealed box protected from dust, sun fade, and shelf wear while the label stays fully visible. Case only: the box and its contents are not included.",
+    "specs": [
+      "Shipping included (US addresses). Local pick-up is $45",
+      "Fits: Ultra Premium 25 (2 pack) sealed shipper box",
+      "Case only. The box and its contents are not included",
+      "Precision measured for each specific product",
+      "Material: Cast acrylic, crystal-clear finish",
+      "UV protection: 98% UV rejection rate",
+      "Construction: 5mm outer walls, 8mm thick sections that hold the 6mm magnets",
+      "Closure: Strong magnetic lid (4 to 6 magnets, depending on case size)",
+      "Edges: Rounded",
+      "Assembly: No assembly required"
+    ],
+    "inStock": true,
+    "featured": false
   },
   {
     "id": "prismatic-evolutions-figure-collection",
@@ -398,10 +440,10 @@
     "price": 37,
     "compareAtPrice": null,
     "image": "/images/switch2-zelda-40th-case-studio.jpg",
-    "shortDescription": "Pre-order now, ships late December or early January. Shipping included. Very limited quantity. Crystal-clear case for the Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition.",
-    "description": "A precision-fit, crystal-clear acrylic display case for the Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition box. It keeps the sealed box protected from dust, sun fade, and shelf wear while the artwork stays fully visible. Very limited quantity. Pre-orders ship late December or early January, and shipping is included in the price. Case only: the console box is not included.",
+    "shortDescription": "Pre-order now, ships January 2027. Shipping included. Very limited quantity. Crystal-clear case for the Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition.",
+    "description": "A precision-fit, crystal-clear acrylic display case for the Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition box. It keeps the sealed box protected from dust, sun fade, and shelf wear while the artwork stays fully visible. Very limited quantity. Pre-orders ship in January 2027, and shipping is included in the price. Case only: the console box is not included.",
     "specs": [
-      "Status: Pre-order — ships late December or early January, shipping included",
+      "Status: Pre-order — ships January 2027, shipping included",
       "Very limited quantity",
       "Fits: Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition box",
       "Case only. The console box is not included",
@@ -417,7 +459,7 @@
     "inStock": true,
     "featured": false,
     "preorder": {
-      "ships": "late December or early January"
+      "ships": "January 2027"
     }
   },
   {

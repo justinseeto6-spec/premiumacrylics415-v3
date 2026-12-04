@@ -26,6 +26,13 @@ const Products = {
       }
     });
     Cart.enforceLimits();
+    // "packId": this single case sells as a pack once enough are in the cart (see Cart.normalize).
+    this._cache.forEach(p => {
+      const pack = p.packId && this._cache.find(o => o.id === p.packId);
+      if (pack && pack.groupUnits && !this.isSoldOut(pack)) Cart.packRules[p.id] = { packId: pack.id, size: pack.groupUnits };
+    });
+    const saved = JSON.stringify(Cart.read());
+    if (JSON.stringify(Cart.normalize(Cart.read())) !== saved) Cart.write(Cart.read());
     // Is the launch deal open? Known before anything is priced, so every total on the page agrees.
     if (this.flash && this.flash.active) this._flashOn = !!(await this.flashStatus()).available;
     return this._cache;
@@ -316,8 +323,10 @@ const Products = {
       const p = allProducts.find(pp => pp.id === item.id);
       if (!p) return null;
       const pickupPriced = delivery === 'pickup' && typeof p.pickupPrice === 'number';
-      const lineTotal = pickupPriced ? Math.round(p.pickupPrice * item.qty * 100) / 100 : this.lineTotal(p, item.qty);
-      return { id: item.id, product: p, qty: item.qty, lineTotal, mixMatchApplied: false, pickupPriceApplied: pickupPriced };
+      // Optional "pickupBulk": { "minQty": 2, "price": 27 } lowers EVERY unit's pick-up price once qty reaches minQty.
+      const pickupUnit = !pickupPriced ? null : (p.pickupBulk && item.qty >= p.pickupBulk.minQty ? p.pickupBulk.price : p.pickupPrice);
+      const lineTotal = pickupPriced ? Math.round(pickupUnit * item.qty * 100) / 100 : this.lineTotal(p, item.qty);
+      return { id: item.id, product: p, qty: item.qty, lineTotal, mixMatchApplied: false, pickupPriceApplied: pickupPriced, pickupUnit };
     }).filter(Boolean);
 
     const groups = {};
@@ -377,6 +386,9 @@ const Products = {
     const onSale = p.compareAtPrice && p.compareAtPrice > p.price;
     // A deal with no other badge gets a DEAL badge, so it stands out on the All tab too.
     const status = this.statusBadge(p) || (!onSale && this.isDeal(p) ? { label: 'DEAL', bg: '#e8c14f', fg: '#201400' } : null);
+    // A single case with a pack ("packId") is one card for both: price "From", button opens the quantity picker.
+    const pack = p.packId && (this._cache || []).find(o => o.id === p.packId);
+    const hasPack = !!(pack && !this.isSoldOut(pack) && !this.isSoldOut(p));
     return `
       <a class="product-card" href="${this.url(p)}">
         <div class="product-thumb">
@@ -388,10 +400,11 @@ const Products = {
           <h3 class="product-name">${p.name}</h3>
           <p class="product-desc">${p.shortDescription}</p>
           <div class="product-price-row">
-            <span class="price">${p.inquiry ? 'Price on request' : this.formatPrice(p.price)}</span>
-            ${this.dealLabel(p) ? `<span class="price-compare" style="text-decoration:none;color:var(--accent);">${this.dealLabel(p)}</span>` : ''}
+            <span class="price">${p.inquiry ? 'Price on request' : (hasPack ? 'From ' : '') + this.formatPrice(p.price)}</span>
+            ${hasPack ? `<span class="price-compare" style="text-decoration:none;color:var(--accent);">${pack.groupUnits} for ${this.formatPrice(pack.price)} shipped</span><span class="btn btn-primary">Choose Quantity</span>` : ''}
+            ${!hasPack && this.dealLabel(p) ? `<span class="price-compare" style="text-decoration:none;color:var(--accent);">${this.dealLabel(p)}</span>` : ''}
             ${onSale ? `<span class="price-compare">${this.formatPrice(p.compareAtPrice)}</span>` : ''}
-            ${p.status === 'special-order' ? `<button type="button" class="btn btn-secondary btn-card-contact">${p.inquiry ? 'Send Inquiry' : 'Contact to Order'}</button>` : (!this.isSoldOut(p) ? `<button type="button" class="btn btn-primary btn-card-add" data-add-id="${encodeURIComponent(p.id)}">${this.isPreorder(p) ? 'Pre-order' : 'Add to Cart'}</button>` : '')}
+            ${hasPack ? '' : p.status === 'special-order' ? `<button type="button" class="btn btn-secondary btn-card-contact">${p.inquiry ? 'Send Inquiry' : 'Contact to Order'}</button>` : (!this.isSoldOut(p) ? `<button type="button" class="btn btn-primary btn-card-add" data-add-id="${encodeURIComponent(p.id)}">${this.isPreorder(p) ? 'Pre-order' : 'Add to Cart'}</button>` : '')}
           </div>
         </div>
       </a>

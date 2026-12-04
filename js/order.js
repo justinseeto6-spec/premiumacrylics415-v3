@@ -177,7 +177,7 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeqplrl';
   // Order-summary text for the emailed request (rebuilt on submit so it matches the delivery choice).
   const summaryLine = l => {
     const p = l.product;
-    if (l.pickupPriceApplied) return `${l.qty} × ${p.name} (${Products.formatPrice(p.pickupPrice)} each, pick-up price) = ${Products.formatPrice(l.lineTotal)}`;
+    if (l.pickupPriceApplied) return `${l.qty} × ${p.name} (${Products.formatPrice(l.pickupUnit)} each, pick-up price) = ${Products.formatPrice(l.lineTotal)}`;
     const dealApplied = l.mixMatchApplied || l.lineTotal < p.price * l.qty;
     const dealText = l.mixMatchApplied
       ? `Mix & match ${p.mixMatch.minQty}+ for ${Products.formatPrice(p.mixMatch.price)} each`
@@ -201,7 +201,7 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeqplrl';
       const priceEl = row.querySelector('.cart-item-price');
       if (priceEl && !priceEl.dataset.orig) priceEl.dataset.orig = priceEl.innerHTML;
       if (priceEl) priceEl.innerHTML = l.pickupPriceApplied
-        ? `Qty ${l.qty} × ${Products.formatPrice(l.product.pickupPrice)} &middot; Pick-up price`
+        ? `Qty ${l.qty} × ${Products.formatPrice(l.pickupUnit)} &middot; Pick-up price`
         : priceEl.dataset.orig;
     });
     document.getElementById('itemsSubtotalAmount').textContent = Products.formatPrice(subtotal);
