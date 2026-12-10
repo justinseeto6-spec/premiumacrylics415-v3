@@ -168,18 +168,16 @@
     "id": "costco-30th-etb-bundle",
     "weightOz": 64,
     "stock": 4,
-    "restock": "February 2027",
     "name": "Costco Exclusive 30th Anniversary ETB Bundle Display Case — Pre-Order (Shipping Included)",
     "category": "pokemon",
     "price": 30,
     "compareAtPrice": null,
     "image": "/images/costco-30th-etb-bundle-photo2.jpg",
-    "shortDescription": "Limited quantity, next shipment February 2027. Pre-order now, ships in December. Shipping included. Crystal-clear case for the Costco exclusive Pokémon 30th Anniversary ETB 2-Pack (Elite Trainer Box + Booster Bundle).",
-    "description": "Pre-order a precision-fit, crystal-clear acrylic display case for the Costco exclusive Pokémon 30th Anniversary 2-Pack, the Elite Trainer Box plus Booster Bundle set. It keeps this collector's bundle protected from dust, sun fade, and shelf wear while the artwork stays fully visible. Pre-orders ship in December, and shipping is included in the price. Limited quantity available; the next shipment arrives in February 2027.",
+    "shortDescription": "Pre-order now, ships February 2027. Limited quantity. Shipping included. Crystal-clear case for the Costco exclusive Pokémon 30th Anniversary ETB 2-Pack (Elite Trainer Box + Booster Bundle).",
+    "description": "Pre-order a precision-fit, crystal-clear acrylic display case for the Costco exclusive Pokémon 30th Anniversary 2-Pack, the Elite Trainer Box plus Booster Bundle set. It keeps this collector's bundle protected from dust, sun fade, and shelf wear while the artwork stays fully visible. Pre-orders ship in February 2027, and shipping is included in the price. Limited quantity available.",
     "specs": [
-      "Status: Pre-order — ships in December, shipping included",
-      "Limited quantity available. Next shipment: February 2027",
-      "Pre-order cancellations accepted up until Nov 30. After Nov 30, refunds will NOT be provided",
+      "Status: Pre-order — ships February 2027, shipping included",
+      "Limited quantity available",
       "Fits: Costco exclusive Pokémon 30th Anniversary ETB 2-Pack (Elite Trainer Box + Booster Bundle)",
       "Precision measured for each specific product",
       "Material: Cast acrylic, crystal-clear finish",
@@ -194,8 +192,7 @@
     "shippingIncluded": true,
     "noDiscount": true,
     "preorder": {
-      "ships": "December",
-      "cancelBy": "Nov 30"
+      "ships": "February 2027"
     }
   },
   {
