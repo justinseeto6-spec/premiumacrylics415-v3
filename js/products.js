@@ -76,8 +76,9 @@ const Products = {
     return !!(p && p.preorder) && !this.isSoldOut(p);
   },
 
+  // "launchNote": "February 2027" (with "comingSoon": true and no launchesAt) replaces "launch date to be announced".
   launchLabel(p) {
-    if (!p.launchesAt) return 'Coming soon &mdash; launch date to be announced';
+    if (!p.launchesAt) return p.launchNote ? `Coming soon &mdash; ${p.launchNote}` : 'Coming soon &mdash; launch date to be announced';
     const when = new Date(p.launchesAt).toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' });
     return `Coming soon &mdash; available ${when}`;
   },
