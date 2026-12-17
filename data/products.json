@@ -96,11 +96,11 @@
     "price": 34,
     "compareAtPrice": null,
     "image": "/images/30th-anniversary-upc-preorder.jpg",
-    "shortDescription": "Crystal-clear acrylic case built for the Pokémon 30th Anniversary Ultra Premium Collection box.",
+    "shortDescription": "Arriving early, ships early January. 60% of this order is sold. Crystal-clear acrylic case built for the Pokémon 30th Anniversary Ultra Premium Collection box.",
     "description": "Protect and showcase your 30th Anniversary Ultra Premium Collection with a precision-cut, crystal-clear acrylic display case. Built to fit the UPC box exactly, with a strong magnetic lid for easy access that keeps your collection looking pristine.",
     "specs": [
       "Shipping included (US addresses). Local pick-up is $30, or $27 each for 2 or more",
-      "Status: Pre-order — estimated ship date late January",
+      "Status: Pre-order — arriving early, estimated ship date early January. 60% of this order is sold",
       "Fits: Pokémon 30th Anniversary UPC",
       "Precision measured for each specific product",
       "Material: Cast acrylic, crystal-clear finish",
@@ -125,7 +125,7 @@
     "noDiscount": true,
     "stock": 4,
     "preorder": {
-      "ships": "late January (estimated)"
+      "ships": "early January (estimated)"
     }
   },
   {
@@ -138,11 +138,11 @@
     "price": 68,
     "compareAtPrice": null,
     "image": "/images/30th-anniversary-upc-preorder.jpg",
-    "shortDescription": "Two crystal-clear cases for the Pokémon 30th Anniversary Ultra Premium Collection, with shipping already included.",
+    "shortDescription": "Arriving early, ships early January. 60% of this order is sold. Two crystal-clear cases for the Pokémon 30th Anniversary Ultra Premium Collection, shipping included.",
     "description": "Two precision-fit, crystal-clear acrylic display cases for the Pokémon 30th Anniversary Ultra Premium Collection, delivered to your door with shipping already included in the price. One flat price, nothing added at checkout.",
     "specs": [
       "Includes: 2 acrylic display cases for the Pokémon 30th Anniversary UPC",
-      "Status: Pre-order — estimated ship date late January",
+      "Status: Pre-order — arriving early, estimated ship date early January. 60% of this order is sold",
       "Shipping included (US addresses). This offer ships only; for pick-up or your own shipping label, choose the regular 30th Anniversary UPC case",
       "Precision measured for each specific product",
       "Material: Cast acrylic, crystal-clear finish",
@@ -161,7 +161,7 @@
     ],
     "stock": 17,
     "preorder": {
-      "ships": "late January (estimated)"
+      "ships": "early January (estimated)"
     }
   },
   {
@@ -439,11 +439,11 @@
     "price": 37,
     "compareAtPrice": null,
     "image": "/images/switch2-zelda-40th-case-studio.jpg",
-    "shortDescription": "Pre-order now, ships January 2027. Shipping included. Very limited quantity. Crystal-clear case for the Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition.",
-    "description": "A precision-fit, crystal-clear acrylic display case for the Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition box. It keeps the sealed box protected from dust, sun fade, and shelf wear while the artwork stays fully visible. Very limited quantity. Pre-orders ship in January 2027, and shipping is included in the price. Case only: the console box is not included.",
+    "shortDescription": "Pre-order now, ships early January 2027. Limited supply. Shipping included. Crystal-clear case for the Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition.",
+    "description": "A precision-fit, crystal-clear acrylic display case for the Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition box. It keeps the sealed box protected from dust, sun fade, and shelf wear while the artwork stays fully visible. Limited supply. Pre-orders ship in early January 2027, and shipping is included in the price. Case only: the console box is not included.",
     "specs": [
-      "Status: Pre-order — ships January 2027, shipping included",
-      "Very limited quantity",
+      "Status: Pre-order — ships early January 2027, shipping included",
+      "Limited supply",
       "Fits: Nintendo Switch 2 The Legend of Zelda 40th Anniversary Edition box",
       "Case only. The console box is not included",
       "Shipping included (US addresses). This offer ships only",
@@ -458,7 +458,7 @@
     "inStock": true,
     "featured": false,
     "preorder": {
-      "ships": "January 2027"
+      "ships": "early January 2027"
     }
   },
   {
@@ -783,17 +783,16 @@
   {
     "id": "30th-anniversary-mini-tin-display",
     "weightOz": 32,
-    "stock": 45,
-    "name": "30th Anniversary Mini Tin Display Case — Pre-Order (Shipping Included)",
+    "stock": 10,
+    "name": "30th Anniversary Mini Tin Display Case (Shipping Included)",
     "category": "pokemon",
     "price": 25,
     "compareAtPrice": null,
     "image": "/images/30th-anniversary-mini-tin-studio.jpg",
-    "shortDescription": "Pre-order now, ships in December. Shipping included. Crystal-clear case for the Pokémon 30th Celebration Mini Tin Display box.",
-    "description": "Pre-order a precisely sized, crystal-clear acrylic case for the Pokémon 30th Celebration Mini Tin Display box. It keeps the sealed display protected from dust, sun fade, and shelf wear while the artwork stays fully visible from every side. Pre-orders ship in December, and shipping is included in the price.",
+    "shortDescription": "Back in stock. Shipping included. Crystal-clear case for the Pokémon 30th Celebration Mini Tin Display box.",
+    "description": "A precisely sized, crystal-clear acrylic case for the Pokémon 30th Celebration Mini Tin Display box. It keeps the sealed display protected from dust, sun fade, and shelf wear while the artwork stays fully visible from every side. Back in stock and ready to ship, and shipping is included in the price.",
     "specs": [
-      "Status: Pre-order — ships in December, shipping included",
-      "Pre-order cancellations accepted up until Nov 30. After Nov 30, refunds will NOT be provided",
+      "Status: Back in stock, ready to ship, shipping included",
       "Fits: Pokémon 30th Celebration Mini Tin Display box",
       "Precision measured for each specific product",
       "Material: Cast acrylic, crystal-clear finish",
@@ -806,11 +805,7 @@
     "inStock": true,
     "featured": false,
     "shippingIncluded": true,
-    "noDiscount": true,
-    "preorder": {
-      "ships": "December",
-      "cancelBy": "Nov 30"
-    }
+    "noDiscount": true
   },
   {
     "id": "one-piece-tin-display-vol1-2",
