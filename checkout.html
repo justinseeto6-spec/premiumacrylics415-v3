@@ -75,7 +75,11 @@
       <select id="shipState" name="State">
         <option value="">Select your state</option>
       </select>
-    </div>    <div class="form-field" id="addressField">
+    </div>
+    <div class="form-field" id="quoteNotice" style="display:none;border:1px solid var(--accent);border-radius:8px;padding:12px;">
+      <p style="margin:0;"><strong>Alaska &amp; Hawaii: contact us for your shipping cost.</strong> Text <a href="sms:6502482473" style="color:var(--accent);">650-248-2473</a> or email <a href="mailto:support@premiumacrylics.mozmail.com" style="color:var(--accent);">support@premiumacrylics.mozmail.com</a>, or submit the order request below and we'll send you the cost before you pay.</p>
+    </div>
+    <div class="form-field" id="addressField">
       <label for="custAddress">Shipping address</label>
       <input id="custAddress" name="address" type="text" placeholder="Street, City, State, ZIP" autocomplete="street-address">
     </div>

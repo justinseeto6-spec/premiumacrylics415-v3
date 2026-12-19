@@ -64,6 +64,10 @@ module.exports = async (req, res) => {
   if (delivery !== 'pickup' && !Object.prototype.hasOwnProperty.call(Tax.states, shipState)) {
     return fail(res, 400, 'Please choose your state under Delivery method.');
   }
+  // Alaska / Hawaii shipping is quoted by hand (see Shipping.quoteStates), so it can't be paid online.
+  if (delivery === 'ship' && Shipping.needsQuote(shipState)) {
+    return fail(res, 400, `For Alaska and Hawaii, please contact us for the shipping cost before paying: text ${Shipping.contactPhone} or email ${Shipping.contactEmail}.`);
+  }
   const rawItems = Array.isArray(body.items) ? body.items : [];
   if (!rawItems.length || rawItems.length > 50) return fail(res, 400, 'Your cart is empty.');
 

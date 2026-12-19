@@ -159,7 +159,9 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeqplrl';
 
   const currentDelivery = () => pickupRadio.checked ? 'pickup' : labelRadio.checked ? 'ship-label' : 'ship';
   const currentState = () => stateSelect.value;
-  const shippingFee = () => currentDelivery() === 'ship' && shipQuote.ok ? shipQuote.fee : 0;
+  // Alaska / Hawaii (Shipping.quoteStates): no online price, the buyer contacts us for it.
+  const needsQuote = () => currentDelivery() === 'ship' && Shipping.needsQuote(currentState());
+  const shippingFee = () => currentDelivery() === 'ship' && !needsQuote() && shipQuote.ok ? shipQuote.fee : 0;
   // Sales tax (rates + rules in js/tax.js): items only, rate follows the buyer's state (pick-up = home state).
   const taxPercent = () => Tax.rate(currentDelivery(), currentState());
   // Spend-more-save-more discount (tiers in js/products.js): off the items, before tax; shipping isn't discounted.
@@ -212,7 +214,11 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeqplrl';
     repriceCart(d);
     stateSelect.required = d !== 'pickup';
     document.getElementById('shipRowLabel').textContent = d === 'ship' ? 'Shipping' : d === 'ship-label' ? 'Shipping (your own label)' : 'Local pick-up';
-    document.getElementById('shipRowAmount').textContent = d === 'ship' ? (shippingFee() === 0 ? 'Included' : Products.formatPrice(shippingFee())) : d === 'pickup' ? 'Free' : '$0.00';
+    const quoteState = needsQuote();
+    document.getElementById('shipRowAmount').textContent = quoteState ? 'Contact us' : d === 'ship' ? (shippingFee() === 0 ? 'Included' : Products.formatPrice(shippingFee())) : d === 'pickup' ? 'Free' : '$0.00';
+    // No online payment for these states: hide the Square button and show how to reach us.
+    document.getElementById('squareBlock').style.display = quoteState ? 'none' : '';
+    document.getElementById('quoteNotice').style.display = quoteState ? '' : 'none';
 
     const pct = taxPercent();
     document.getElementById('taxRow').style.display = pct > 0 ? '' : 'none';
@@ -225,7 +231,7 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeqplrl';
       document.getElementById('discountRowLabel').textContent = `Order discount (${discount.percent}% off)`;
       document.getElementById('discountRowAmount').textContent = '-' + Products.formatPrice(discount.amount);
     }
-    document.getElementById('orderTotalAmount').textContent = Products.formatPrice(subtotal - discount.amount + shippingFee() + taxAmount());
+    document.getElementById('orderTotalAmount').textContent = Products.formatPrice(subtotal - discount.amount + shippingFee() + taxAmount()) + (quoteState ? ' + shipping' : '');
 
     const showGift = promoAvailable && promoQualifies && !!giftProduct;
     document.getElementById('giftRow').style.display = showGift ? '' : 'none';
@@ -233,7 +239,9 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeqplrl';
 
     let note = (promoAvailable && !promoQualifies && giftProduct) ? `Spend ${Products.formatPrice(Math.round((promo.minSpend - eligibleNow) * 100) / 100)} more to get a free ${giftProduct.name} (${promo.title}, while available). ` : '';
     note += discount.next ? `Add ${Products.formatPrice(discount.next.toGo)} more to save ${discount.next.percent}% on your items. ` : '';
-    note += d === 'ship'
+    note += quoteState
+      ? `Contact us for the shipping cost to ${Tax.states[currentState()]}.`
+      : d === 'ship'
       ? `Shipping is based on your order's weight (${shipWeightText}) and is paid with your order.`
       : d === 'ship-label' ? 'You buy the label yourself, so we charge nothing for shipping. See the box size and weight in that option.'
       : 'Pick-up is free.';
@@ -244,7 +252,7 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeqplrl';
         : ` No sales tax is charged for ${Tax.states[currentState()]}.`;
     }
     document.getElementById('shipRowNote').textContent = note;
-    document.getElementById('labelHint').style.display = (d === 'ship' && !labelRadio.disabled) ? '' : 'none';
+    document.getElementById('labelHint').style.display = (d === 'ship' && !quoteState && !labelRadio.disabled) ? '' : 'none';
   }
   [pickupRadio, shipRadio, labelRadio].forEach(r => r.addEventListener('change', updateTotals));
   stateSelect.addEventListener('change', updateTotals);
@@ -340,7 +348,8 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/moeqplrl';
     const delivery = currentDelivery();
     const giftText = (promoAvailable && promoQualifies && giftProduct) ? `\nFREE GIFT (${promo.title}, while available): ${giftProduct.name}` : '';
     const discountText = discount.percent > 0 ? `\nOrder discount (${discount.percent}% off): -${Products.formatPrice(discount.amount)}` : '';
-    const shippingText = delivery === 'ship' ? `Shipping (flat rate, ${shipWeightText}): ${Products.formatPrice(shippingFee())}`
+    const shippingText = needsQuote() ? `Shipping to ${Tax.states[currentState()]}: NOT PRICED - send the customer a shipping cost (${shipWeightText})`
+      : delivery === 'ship' ? `Shipping (flat rate, ${shipWeightText}): ${Products.formatPrice(shippingFee())}`
       : delivery === 'ship-label' ? 'Shipping: customer will send their own label'
       : 'Local pick-up (no shipping)';
     repriceCart(delivery);

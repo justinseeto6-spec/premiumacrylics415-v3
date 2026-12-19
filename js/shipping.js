@@ -66,6 +66,12 @@ const Shipping = {
 
   // Ships to US addresses only.
   contactPhone: '650-248-2473',
+  contactEmail: 'support@premiumacrylics.mozmail.com',
+
+  // States we don't price online: the buyer contacts us for the shipping cost (shipping-included
+  // items too). Pick-up and the buyer's own label are not affected.
+  quoteStates: ['AK', 'HI'],
+  needsQuote(state) { return this.quoteStates.includes(state); },
 
   // Human label for a band, e.g. "6.1 to 12 lb" (used by the table on the Shipping page).
   bandLabel(i) {
