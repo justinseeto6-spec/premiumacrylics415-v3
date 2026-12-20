@@ -525,13 +525,20 @@
     "id": "mega-charizard-ex-upc",
     "weightOz": 80,
     "stock": 0,
-    "name": "Mega Charizard EX UPC Display Case",
+    "name": "Mega Charizard EX UPC Display Case (Shipping Included)",
     "category": "pokemon",
-    "price": 30,
+    "price": 35,
+    "shippingIncluded": true,
+    "pickupPrice": 30,
+    "pickupBulk": {
+      "minQty": 2,
+      "price": 27
+    },
+    "noDiscount": true,
     "quantityPricing": [
       {
         "qty": 2,
-        "price": 48
+        "price": 68
       }
     ],
     "compareAtPrice": null,
@@ -539,6 +546,7 @@
     "shortDescription": "Premium case for the Mega Charizard EX Ultra Premium Collection.",
     "description": "A premium acrylic case sized precisely for the Mega Charizard EX UPC. Rounded edges and a strong magnetic lid keep one of the hobby's most iconic boxes protected for years to come.",
     "specs": [
+      "Shipping included (US addresses). Local pick-up is $30, or $27 each for 2 or more",
       "Fits: Mega Charizard EX UPC",
       "Precision measured for each specific product",
       "Material: Cast acrylic, crystal-clear finish",
@@ -1052,13 +1060,20 @@
   {
     "id": "pokemon-151-upc",
     "weightOz": 80,
-    "name": "Pokémon 151 UPC Display Case",
+    "name": "Pokémon 151 UPC Display Case (Shipping Included)",
     "category": "pokemon",
-    "price": 30,
+    "price": 35,
+    "shippingIncluded": true,
+    "pickupPrice": 30,
+    "pickupBulk": {
+      "minQty": 2,
+      "price": 27
+    },
+    "noDiscount": true,
     "quantityPricing": [
       {
         "qty": 2,
-        "price": 48
+        "price": 68
       }
     ],
     "compareAtPrice": null,
@@ -1066,6 +1081,7 @@
     "shortDescription": "Standard-fit case for the Scarlet & Violet 151 Ultra Premium Collection.",
     "description": "A precision-cut acrylic case for the 151 UPC, one of the most popular boxes in recent memory. Keep it dust-free and display-ready indefinitely.",
     "specs": [
+      "Shipping included (US addresses). Local pick-up is $30, or $27 each for 2 or more",
       "Fits: Pokémon 151 UPC",
       "Precision measured for each specific product",
       "Material: Cast acrylic, crystal-clear finish",
