@@ -125,7 +125,7 @@
         ${pack ? '<div id="packBox"></div>' : ''}
         <p class="pdp-desc">${product.description}</p>
         <ul class="spec-list">
-          ${(product.specs || []).concat(typeof product.weightOz === 'number' && !product.pickupOnly ? [`Est. shipping weight: ${Products.formatWeight(product.weightOz)}`] : []).concat(product.pickupOnly ? ['Local pick-up only &mdash; this item can\'t be shipped'] : ['Alaska &amp; Hawaii: <a href="/contact.html" style="color:var(--accent);">contact us</a> for shipping cost'])
+          ${(product.specs || []).concat(typeof product.weightOz === 'number' && !product.pickupOnly ? [`Est. shipping weight: ${Products.formatWeight(product.weightOz)}`] : []).concat(product.pickupOnly ? ['Local pick-up only &mdash; this item can\'t be shipped'] : ['<span>Alaska &amp; Hawaii: <a href="/contact.html" style="color:var(--accent);">contact us</a> for shipping cost</span>'])
           .concat(typeof product.pickupPrice === 'number' ? [`Local pick-up price: ${Products.formatPrice(product.pickupPrice)} each${product.pickupBulk ? `, or ${Products.formatPrice(product.pickupBulk.price)} each for ${product.pickupBulk.minQty} or more` : ''} (no shipping charge)`] : []).concat(product.noDiscount ? ['Product excluded from order discounts'] : []).map(s => `<li>${s}</li>`).join('')}
         </ul>
         ${pack || isSpecialOrder ? '' : `
