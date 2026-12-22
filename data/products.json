@@ -121,6 +121,12 @@
       "minQty": 2,
       "price": 27
     },
+    "quantityPricing": [
+      {
+        "qty": 2,
+        "price": 68
+      }
+    ],
     "images": [
       "/images/30th-anniversary-upc-preorder.jpg",
       "/images/30th-anniversary-upc-studio-v2.jpg"
@@ -298,8 +304,9 @@
   },
   {
     "id": "25th-anniversary-upc",
+    "hidden": true,
     "weightOz": 80,
-    "stock": 15,
+    "stock": 0,
     "name": "25th Anniversary UPC Display Case",
     "category": "pokemon",
     "price": 27,
