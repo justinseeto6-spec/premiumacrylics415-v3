@@ -75,7 +75,7 @@ function pageFor(p) {
     url: canonical,
     brand: { '@type': 'Brand', name: 'Premium Acrylics 415' },
     // An "inquiry" product has no price or stock yet, so it gets no offer (Google would show a false price).
-    offers: p.inquiry ? undefined : {
+    offers: p.inquiry || p.priceTBD ? undefined : {
       '@type': 'Offer',
       url: canonical,
       priceCurrency: 'USD',

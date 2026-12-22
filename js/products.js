@@ -401,7 +401,7 @@ const Products = {
           <h3 class="product-name">${p.name}</h3>
           <p class="product-desc">${p.shortDescription}</p>
           <div class="product-price-row">
-            <span class="price">${p.inquiry ? 'Price on request' : (hasPack ? 'From ' : '') + this.formatPrice(p.price)}</span>
+            <span class="price">${p.priceTBD ? 'Price TBD' : p.inquiry ? 'Price on request' : (hasPack ? 'From ' : '') + this.formatPrice(p.price)}</span>
             ${hasPack ? `<span class="price-compare" style="text-decoration:none;color:var(--accent);">${pack.groupUnits} for ${this.formatPrice(pack.price)} shipped</span><span class="btn btn-primary">Choose Quantity</span>` : ''}
             ${!hasPack && this.dealLabel(p) ? `<span class="price-compare" style="text-decoration:none;color:var(--accent);">${this.dealLabel(p)}</span>` : ''}
             ${onSale ? `<span class="price-compare">${this.formatPrice(p.compareAtPrice)}</span>` : ''}

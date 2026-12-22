@@ -304,15 +304,15 @@
   },
   {
     "id": "25th-anniversary-upc",
-    "hidden": true,
+    "priceTBD": true,
+    "status": "special-order",
     "weightOz": 80,
-    "stock": 0,
     "name": "25th Anniversary UPC Display Case",
     "category": "pokemon",
     "price": 27,
     "compareAtPrice": null,
     "image": "/images/25th-anniversary-upc-studio.jpg",
-    "shortDescription": "Precision-fit acrylic case for the Pokémon 25th Anniversary Ultra Premium Collection.",
+    "shortDescription": "CUSTOM ORDER ONLY. Text us to order. Precision-fit acrylic case for the Pokémon 25th Anniversary Ultra Premium Collection.",
     "description": "Show off your 25th Anniversary Ultra Premium Collection in a museum-quality acrylic case, cut to fit the box exactly with zero wasted space. A permanent way to protect one of the most sought-after UPCs.",
     "specs": [
       "Fits: Pokémon 25th Anniversary UPC",
@@ -325,7 +325,7 @@
       "Assembly: No assembly required"
     ],
     "inStock": true,
-    "featured": true
+    "featured": false
   },
   {
     "id": "25th-upc-2pack-box",

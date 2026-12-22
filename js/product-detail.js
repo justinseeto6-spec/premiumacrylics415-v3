@@ -96,7 +96,7 @@
         <h1>${product.name}</h1>
         <div class="stock-pill"><span class="dot"></span> <span id="stockText">${stockLabel}</span></div>
         <div class="pdp-price-row">
-          <span class="pdp-price">${product.inquiry ? 'Price on request' : (pack ? 'From ' : '') + Products.formatPrice(product.price)}</span>
+          <span class="pdp-price">${product.priceTBD ? 'Price TBD' : product.inquiry ? 'Price on request' : (pack ? 'From ' : '') + Products.formatPrice(product.price)}</span>
           ${onSale ? `<span class="price-compare">${Products.formatPrice(product.compareAtPrice)}</span>` : ''}
         </div>
         ${preorder ? `
